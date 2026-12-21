@@ -6,7 +6,6 @@
 
 import { getRpcServer } from './stellar/rpc';
 import { site } from './site';
-import { TYPE } from './stellar/network';
 
 /** Evaluates all onboarding steps for a given wallet state.
  * Returns an object with each step's status and a combined "ready" flag.
