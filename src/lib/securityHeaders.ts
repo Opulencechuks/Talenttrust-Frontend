@@ -16,9 +16,19 @@ export function contentSecurityPolicy(nodeEnv: string = process.env.NODE_ENV ?? 
   const scriptSources = ["'self'", THEME_SCRIPT_HASH];
   if (nodeEnv === 'development') scriptSources.push("'unsafe-eval'");
 
+  // Friendbot origin is allowed only on testnet; on mainnet/futurenet it is omitted.
+  const friendbotOrigin = site.network === 'testnet'
+    ? origin('https://friendbot.stellar.org')
+    : '';
+
+  const connectSources = ["'self'"];
+  if (friendbotOrigin) connectSources.push(friendbotOrigin);
+  connectSources.push(origin(site.apiUrl));
+  connectSources.push(origin(site.rpcUrl));
+
   return [
     "default-src 'self'",
-    `connect-src 'self' ${origin(site.apiUrl)} ${origin(site.rpcUrl)}`,
+    `connect-src ${connectSources.join(' ')}`,
     `script-src ${scriptSources.join(' ')}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://stellar.expert",
