@@ -58,4 +58,4 @@ function securityHeaders(nodeEnv = process.env.NODE_ENV || 'production') {
   return headers;
 }
 
-module.exports = { securityHeaders, contentSecurityPolicy, themeScriptHash };
+module.exports = { securityHeaders, contentSecurityPolicy, themeScript, themeScriptHash };
